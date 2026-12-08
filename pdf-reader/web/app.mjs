@@ -55,7 +55,7 @@ el('page').onchange=async()=>{
   try{await queuePage(token);}catch(e){if(token===generation)status(e.message);}
 };
 el('stop').onclick=()=>{stop();status('Paused on page '+number+'.');};
-el('mode').onchange=()=>{stop();el('remote').hidden=el('mode').value!=='api';};
+el('mode').onchange=()=>{if(!el('stop').disabled)stop();el('remote').hidden=el('mode').value!=='api';};
 async function speak(text,token){
   const speed=+el('rate').value;
   if(el('mode').value==='local'){
@@ -103,6 +103,8 @@ el('read').onclick=async()=>{
   el('stop').disabled=false;el('read').disabled=true;
   try{
     await loading;
+    if(token!==generation)return;
+    if(!chunks.length)await queuePage(token);
     if(number===book.numPages && index>=chunks.length)index=0;
     while(token===generation){
       while(index<chunks.length && token===generation){
