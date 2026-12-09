@@ -1,0 +1,4 @@
+node_modules/
+web/vendor/
+PageReader-Setup.exe
+!package-lock.json
